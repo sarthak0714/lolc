@@ -19,7 +19,9 @@ services:
       # games and builds live in MongoDB.
       - lolc-data:/data
       # Settings. Edits (e.g. a new RIOT_API_KEY) apply on the next crawl, no restart.
-      - ./.env:/app/.env:ro
+      # Portainer Git stacks: set the stack variable LOLC_ENV_PATH=/opt/lolc/.env
+      # (an absolute path on the host); relative paths don't work there.
+      - ${LOLC_ENV_PATH:-./.env}:/app/.env:ro
     # Clients read from MongoDB, so no port has to be public. Uncomment to
     # reach the HTTP status API / dashboard from another machine
     # (`lolc-crawl tui --url http://<server>:8787`); set LOLC_TOKEN if you do.

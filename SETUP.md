@@ -59,10 +59,17 @@ docker exec lolc-crawl lolc-crawl status
 
 ### Option B: Portainer
 
-1. **Stacks → Add stack**, name it `lolc`.
-2. Choose **Repository** and point it at this repo, with compose path `deploy/docker-compose.yml`. Or choose **Web editor** and paste `deploy/docker-compose.yml`. In that case the build context must exist on the host, so the Repository option is easier.
-3. Create `deploy/.env` on the host with your settings (see [Settings reference](#settings-reference)). It's mounted read-only into the container.
-4. **Deploy the stack.**
+1. On the server, create the settings file (see [Settings reference](#settings-reference)):
+   ```bash
+   sudo mkdir -p /opt/lolc && sudo nano /opt/lolc/.env
+   ```
+2. **Stacks → Add stack**, name it `lolc`, choose **Repository**:
+   - Repository URL: `https://github.com/sarthak0714/lolc`, reference `refs/heads/main`
+   - Compose path: `deploy/docker-compose.yml`
+   - Private repo: enable **Authentication** (GitHub username + a personal access token)
+3. **Environment variables → Add**: `LOLC_ENV_PATH` = `/opt/lolc/.env`
+4. **Deploy the stack.** The first build compiles Rust (5–10 min).
+5. Updates: open the stack → **Pull and redeploy** (or enable **GitOps updates**).
 
 ### Option C: systemd (no Docker)
 
