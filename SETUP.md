@@ -59,17 +59,15 @@ docker exec lolc-crawl lolc-crawl status
 
 ### Option B: Portainer
 
-1. On the server, create the settings file (see [Settings reference](#settings-reference)):
-   ```bash
-   sudo mkdir -p /opt/lolc && sudo nano /opt/lolc/.env
-   ```
-2. **Stacks → Add stack**, name it `lolc`, choose **Repository**:
+1. **Stacks → Add stack**, name it `lolc`, choose **Repository**:
    - Repository URL: `https://github.com/sarthak0714/lolc`, reference `refs/heads/main`
    - Compose path: `deploy/docker-compose.yml`
    - Private repo: enable **Authentication** (GitHub username + a personal access token)
-3. **Environment variables → Add**: `LOLC_ENV_PATH` = `/opt/lolc/.env`
-4. **Deploy the stack.** The first build compiles Rust (5–10 min).
-5. Updates: open the stack → **Pull and redeploy** (or enable **GitOps updates**).
+2. **Environment variables → Add** at least `RIOT_API_KEY`, `RIOT_PLATFORM` and `MONGO_URI` (writer user). Any other [setting](#settings-reference) works too.
+3. **Deploy the stack.** The first build compiles Rust (5–10 min).
+4. Updates: open the stack → **Pull and redeploy** (or enable **GitOps updates**).
+
+Changing a variable (e.g. a new dev key) means **Update the stack** so the container restarts. To swap keys without a restart, use a file instead: create `/opt/lolc/.env` on the host and add the variable `LOLC_ENV_PATH` = `/opt/lolc/.env`. Values in the file win over stack variables.
 
 ### Option C: systemd (no Docker)
 

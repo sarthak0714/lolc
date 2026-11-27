@@ -14,13 +14,28 @@ services:
       dockerfile: deploy/Dockerfile
     container_name: lolc-crawl
     restart: unless-stopped
+    # Settings can come from Portainer's stack "Environment variables" (or
+    # deploy/.env when using docker compose directly). Anything left unset uses
+    # its default. A mounted .env file (below) wins over these.
+    environment:
+      RIOT_API_KEY: ${RIOT_API_KEY:-}
+      RIOT_PLATFORM: ${RIOT_PLATFORM:-}
+      MONGO_URI: ${MONGO_URI:-}
+      MONGODB_DB: ${MONGODB_DB:-}
+      LOLC_PLAYERS: ${LOLC_PLAYERS:-}
+      LOLC_MATCHES: ${LOLC_MATCHES:-}
+      LOLC_EVERY_HOURS: ${LOLC_EVERY_HOURS:-}
+      LOLC_RATE_PCT: ${LOLC_RATE_PCT:-}
+      LOLC_TTL_DAYS: ${LOLC_TTL_DAYS:-}
+      LOLC_MAX_MATCHES: ${LOLC_MAX_MATCHES:-}
+      LOLC_TOKEN: ${LOLC_TOKEN:-}
     volumes:
       # Only a cache of Riot's static data (champion / item names). All crawled
       # games and builds live in MongoDB.
       - lolc-data:/data
-      # Settings. Edits (e.g. a new RIOT_API_KEY) apply on the next crawl, no restart.
-      # Portainer Git stacks: set the stack variable LOLC_ENV_PATH=/opt/lolc/.env
-      # (an absolute path on the host); relative paths don't work there.
+      # Optional settings file. Edits (e.g. a new RIOT_API_KEY) apply on the next
+      # crawl with no redeploy. Portainer: set LOLC_ENV_PATH=/opt/lolc/.env
+      # (absolute host path). If the file doesn't exist it is simply ignored.
       - ${LOLC_ENV_PATH:-./.env}:/app/.env:ro
     # Clients read from MongoDB, so no port has to be public. Uncomment to
     # reach the HTTP status API / dashboard from another machine
