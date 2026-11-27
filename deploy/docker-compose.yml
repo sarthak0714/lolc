@@ -1,0 +1,30 @@
+# Run (or paste into a Portainer stack):
+#   cp deploy/.env.example deploy/.env      # then fill in the keys
+#   docker compose -f deploy/docker-compose.yml up -d --build
+#
+# Check on it:
+#   docker exec -it lolc-crawl lolc-crawl tui      live dashboard (q to quit)
+#   docker exec lolc-crawl lolc-crawl status       one-shot status
+#   docker exec lolc-crawl lolc-crawl run-now      start a crawl now
+#   docker logs -f lolc-crawl                      raw log
+services:
+  lolc-crawl:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: lolc-crawl
+    restart: unless-stopped
+    volumes:
+      # Only a cache of Riot's static data (champion / item names). All crawled
+      # games and builds live in MongoDB.
+      - lolc-data:/data
+      # Settings. Edits (e.g. a new RIOT_API_KEY) apply on the next crawl, no restart.
+      - ./.env:/app/.env:ro
+    # Clients read from MongoDB, so no port has to be public. Uncomment to
+    # reach the HTTP status API / dashboard from another machine
+    # (`lolc-crawl tui --url http://<server>:8787`); set LOLC_TOKEN if you do.
+    # ports:
+    #   - "8787:8787"
+
+volumes:
+  lolc-data:

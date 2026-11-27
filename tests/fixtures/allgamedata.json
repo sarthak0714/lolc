@@ -1,0 +1,30 @@
+{
+  "activePlayer": { "riotId": "Me#EUW", "summonerName": "Me", "level": 11, "currentGold": 1240.5 },
+  "allPlayers": [
+    { "championName": "Ahri", "rawChampionName": "game_character_displayname_Ahri", "riotId": "Me#EUW", "summonerName": "Me", "isBot": false, "isDead": false, "respawnTimer": 0, "level": 11, "position": "MIDDLE", "team": "ORDER",
+      "items": [ {"itemID": 6655, "displayName": "Luden's Companion", "count": 1, "slot": 0}, {"itemID": 3020, "displayName": "Sorcerer's Shoes", "count": 1, "slot": 1}, {"itemID": 1058, "displayName": "Needlessly Large Rod", "count": 1, "slot": 2}, {"itemID": 3340, "displayName": "Stealth Ward", "count": 1, "slot": 6} ],
+      "scores": { "kills": 5, "deaths": 2, "assists": 4, "creepScore": 140, "wardScore": 8 },
+      "summonerSpells": { "summonerSpellOne": {"displayName": "Flash"}, "summonerSpellTwo": {"displayName": "Ignite"} } },
+    { "championName": "Wukong", "rawChampionName": "game_character_displayname_MonkeyKing", "riotId": "A#1", "summonerName": "A", "level": 10, "position": "TOP", "team": "ORDER",
+      "items": [ {"itemID": 3071, "displayName": "Black Cleaver", "count": 1, "slot": 0}, {"itemID": 3047, "displayName": "Plated Steelcaps", "count": 1, "slot": 1} ],
+      "scores": { "kills": 2, "deaths": 3, "assists": 3, "creepScore": 120 } },
+    { "championName": "Lee Sin", "rawChampionName": "game_character_displayname_LeeSin", "riotId": "B#1", "summonerName": "B", "level": 10, "position": "JUNGLE", "team": "ORDER",
+      "items": [ {"itemID": 6692, "displayName": "Eclipse", "count": 1, "slot": 0} ], "scores": { "kills": 3, "deaths": 2, "assists": 6, "creepScore": 98 } },
+    { "championName": "Jinx", "rawChampionName": "game_character_displayname_Jinx", "riotId": "C#1", "summonerName": "C", "level": 9, "position": "BOTTOM", "team": "ORDER",
+      "items": [ {"itemID": 3031, "displayName": "Infinity Edge", "count": 1, "slot": 0}, {"itemID": 3006, "displayName": "Berserker's Greaves", "count": 1, "slot": 1} ], "scores": { "kills": 4, "deaths": 1, "assists": 2, "creepScore": 150 } },
+    { "championName": "Bard", "rawChampionName": "game_character_displayname_Bard", "riotId": "D#1", "summonerName": "D", "level": 8, "position": "UTILITY", "team": "ORDER",
+      "items": [ {"itemID": 3190, "displayName": "Locket", "count": 1, "slot": 0} ], "scores": { "kills": 0, "deaths": 2, "assists": 10, "creepScore": 20 } },
+    { "championName": "Azir", "rawChampionName": "game_character_displayname_Azir", "riotId": "E#1", "summonerName": "E", "isDead": true, "respawnTimer": 14.2, "level": 10, "position": "MIDDLE", "team": "CHAOS",
+      "items": [ {"itemID": 3115, "displayName": "Nashor's Tooth", "count": 1, "slot": 0}, {"itemID": 3020, "displayName": "Sorcerer's Shoes", "count": 1, "slot": 1} ], "scores": { "kills": 1, "deaths": 4, "assists": 2, "creepScore": 152 } },
+    { "championName": "Darius", "rawChampionName": "game_character_displayname_Darius", "riotId": "F#1", "summonerName": "F", "level": 11, "position": "TOP", "team": "CHAOS",
+      "items": [ {"itemID": 6631, "displayName": "Stridebreaker", "count": 1, "slot": 0} ], "scores": { "kills": 4, "deaths": 2, "assists": 1, "creepScore": 130 } },
+    { "championName": "Vi", "rawChampionName": "game_character_displayname_Vi", "riotId": "G#1", "summonerName": "G", "level": 9, "position": "JUNGLE", "team": "CHAOS",
+      "items": [], "scores": { "kills": 2, "deaths": 4, "assists": 3, "creepScore": 90 } },
+    { "championName": "Ezreal", "rawChampionName": "game_character_displayname_Ezreal", "riotId": "H#1", "summonerName": "H", "level": 9, "position": "BOTTOM", "team": "CHAOS",
+      "items": [ {"itemID": 3042, "displayName": "Muramana", "count": 1, "slot": 0} ], "scores": { "kills": 1, "deaths": 3, "assists": 2, "creepScore": 135 } },
+    { "championName": "Annie", "rawChampionName": "game_character_displayname_Annie", "riotId": "I#1", "summonerName": "I", "level": 8, "position": "UTILITY", "team": "CHAOS",
+      "items": [], "scores": { "kills": 1, "deaths": 3, "assists": 4, "creepScore": 25 } }
+  ],
+  "gameData": { "gameMode": "CLASSIC", "gameTime": 1102.4, "mapNumber": 11 },
+  "events": { "Events": [] }
+}

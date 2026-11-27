@@ -1,0 +1,28 @@
+[Unit]
+Description=lolc build crawler + builds.json server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=lolc
+Group=lolc
+WorkingDirectory=/opt/lolc
+# Settings (RIOT_API_KEY etc.) live in /opt/lolc/.env and are re-read before
+# every crawl, so updating the key needs no restart.
+Environment=LOLC_ENV_FILE=/opt/lolc/.env
+Environment=LOLC_DATA_DIR=/var/lib/lolc
+ExecStart=/opt/lolc/lolc-crawl server
+Restart=on-failure
+RestartSec=30
+
+# Hardening: it only needs network + its data dir.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/lolc
+StateDirectory=lolc
+
+[Install]
+WantedBy=multi-user.target
